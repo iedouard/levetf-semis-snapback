@@ -1,5 +1,7 @@
 # Leveraged-ETF Rebalancing and the Post-Close Snapback in Semiconductors
 
+Author: Edouard Pringault
+
 AI for Finance capstone (Type A). Estimates the daily rebalancing trade of semiconductor
 leveraged ETFs (SOXL, SOXS, USD, SSG), tests whether it moves late-day SOXX prices and whether
 those moves reverse, and evaluates a LightGBM signal out of sample and after costs.
@@ -12,19 +14,24 @@ those moves reverse, and evaluates a LightGBM signal out of sample and after cos
 
 Bloomberg data cannot be redistributed; the workbook layout is documented in `src/build_daily_flow.py`.
 
-## Pipeline (`./run_all.sh`)
+## Pipeline (`./run_all.sh`, about 90 seconds)
 1. `build_daily_flow.py` – AUM = unadjusted shares × NAV; matches each fund to the index it tracked
    (SOXL/SOXS: SOX until Sep-2021, ICESEMIT after; USD/SSG: DJUSSCT). Rebalancing trade
-   = Σ AUM(t−1)·L(L−1)·index return.
-2. `build_intraday_dataset.py` – one row per day: features observable at 15:30/15:50 ET, targets
-   (15:30→close, close→next 10:00). Official close = 16:00 bar (matches Bloomberg within ~1 bp).
+   = Σ AUM(t−1)·L(L−1)·index return. Uses the funds' trading calendar; index returns that span a
+   missing close (51 in ICESEMIT) are filled with SOXX's return.
+2. `build_intraday_dataset.py` – one row per day (2,718 days): features observable at 15:30/15:50 ET,
+   targets (15:30→close, close→next 10:00). NYSE calendar via `exchange_calendars`; early-close days
+   keep return continuity but are not modelled. Official close = 16:00 bar (matches Bloomberg within ~1 bp).
 3. `baseline_regressions.py` – OLS with Newey-West errors; SPY placebo.
 4. `model_walkforward.py` – LightGBM, expanding-window yearly folds 2018–2026, tuned on the prior
    year only; benchmarks: LightGBM without flow features, OLS, simple rules. SHAP on test folds.
 5. `backtest.py` – signals with transaction costs, Sharpe, drawdown, hit rate.
-6. `robustness.py` – IC by year, block bootstrap, placebo with shuffled leveraged-ETF size,
-   high-flow-only trading.
+6. `robustness.py` – IC by year, block bootstrap, across-year and within-year placebos with shuffled
+   leveraged-ETF size, a regime "clock" control, high-flow-only trading.
 7. `figures.py` – figures in `figures/`.
 
 Look-ahead controls: fund size and liquidity use t−1 data only; trading decisions use information
 up to 15:50 (market-on-close cutoff); every test year is predicted by a model trained on earlier years.
+
+Data are not included (Bloomberg and Alpaca licences). To rerun, place the Bloomberg workbook in
+`data/raw/` and the Alpaca parquet files in `data/raw/alpaca_1min/` (see the download notebook).

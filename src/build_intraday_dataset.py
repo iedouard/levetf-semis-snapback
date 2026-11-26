@@ -9,11 +9,13 @@ Conventions
   last bar starting before 15:30. The official close is the close of the last bar starting at or
   before 16:00 (the 16:00 bar contains the closing auction print; matches Bloomberg within ~1bp).
 - All returns are log returns in basis points.
-- Half-days (early 13:00 close) are dropped.
+- Sessions follow the NYSE calendar (exchange_calendars). Early-close days (13:00) are kept only
+  so that the previous close and next open stay correct across them; they are not modelled.
 """
 import glob
 import numpy as np
 import pandas as pd
+import exchange_calendars as xc
 
 RAW = "data/raw/alpaca_1min"
 FLOW = "data/processed/daily_flow.csv"
@@ -35,12 +37,26 @@ def price_before(day_bars, hhmm):
     return sel.iloc[-1] if len(sel) else np.nan
 
 
+def sessions():
+    """NYSE sessions with their official close (16:00, or 13:00 on early-close days)."""
+    s = xc.get_calendar("XNYS").schedule.loc["2016-01-04":"2026-11-24"]
+    close = s["close"].dt.tz_convert("America/New_York")
+    return pd.Series((close.dt.hour * 60 + close.dt.minute).values, index=s.index.date)
+
+
 def daily_features(sym):
     bars = load(sym)
+    close_min = sessions()
     rows = []
     for day, b in bars.groupby(bars.index.date):
+        if day not in close_min.index:            # not an NYSE session (e.g. 2018-12-05)
+            continue
+        cm = close_min[day]
         m = b.index.hour * 60 + b.index.minute
-        if (m >= 900).sum() < 5:                 # no trading after 15:00 -> half day
+        b, m = b[m <= cm], m[m <= cm]              # regular session only, incl. the closing-auction bar
+        if cm < 960:                              # early close: keep its open/close for continuity only
+            rows.append(dict(date=pd.Timestamp(day), open=b.open.iloc[0], p1000=price_before(b, 600),
+                             close=b.close.iloc[-1], half=True))
             continue
         pre = b[m < 930]                          # bars observable at 15:30
         r5 = np.log(pre.close.resample("5min").last().dropna()).diff().dropna()

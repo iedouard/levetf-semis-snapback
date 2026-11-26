@@ -69,7 +69,7 @@ for thr in [0, 2, 5, 10]:
     for c in [0, 0.5, 1, 2]:
         for name, pos in [("lgbm sign", np.sign(P.lgbm)),
                           ("rule: fade semis-vs-SPY move", -np.sign(df.rel_to1550.reindex(P.index)))]:
-            pos = pos.where(inten > thr, 0)
+            pos = pos if thr == 0 else pos.where(inten > thr, 0)
             r = pos * P.y - 2 * c * (1 + BETA) * (pos != 0)
             a = pos != 0
             rows.append({"|intensity| >": thr, "cost bp/side": c, "strategy": name, "trades": int(a.sum()),
@@ -79,5 +79,39 @@ hf = pd.DataFrame(rows).set_index(["|intensity| >", "cost bp/side", "strategy"])
 pd.set_option("display.width", 200)
 print("\nHigh-flow-only trading (market-neutral, costs on both legs)\n", hf.to_string())
 hf.to_csv("results/high_flow_trading.csv")
+
+# ---- 4. Is the flow just a clock? Two stricter tests.
+# (a) Give the model WITHOUT flow features a smooth regime variable: last year's average fund size
+#     relative to liquidity (known in advance). If the gain were only "knowing the era", this recovers it.
+df["lev_share_250d"] = true_ls.rolling(250, min_periods=60).mean().shift(1)
+pr_trend, _ = mw.walk_forward("y_rev_x", mw.BASE + ["lev_share_250d"])
+m = pr_trend.index.year >= 2018
+ic_trend = ic(pr_trend[m], df.y_rev_x[m])
+# (b) Within-year placebo: shuffle 20-day blocks of fund size only WITHIN each calendar year, so the
+#     level and trend across years are kept and only the link to the actual day is broken.
+within_ic = []
+years = df.index.year
+for k in range(40):
+    shuffled = true_ls.copy()
+    for y in np.unique(years):
+        pos_y = np.where(years == y)[0]
+        bl_starts = np.arange(0, len(pos_y), bl)
+        order = rng.permutation(len(bl_starts))
+        new = np.concatenate([true_ls.values[pos_y][s:s + bl] for s in bl_starts[order]])
+        shuffled.iloc[pos_y] = new
+    df["lev_share"] = shuffled
+    df["intensity_1530"] = df.lev_share * np.expm1(df.r_to1530 / 1e4) * 100
+    df["intensity_1550"] = df.lev_share * np.expm1(df.r_to1550 / 1e4) * 100
+    pr, _ = mw.walk_forward("y_rev_x", mw.FEATS_SNAP)
+    within_ic.append(ic(pr[m], df.y_rev_x[m]))
+df["lev_share"] = true_ls
+df["intensity_1530"] = df.lev_share * np.expm1(df.r_to1530 / 1e4) * 100
+df["intensity_1550"] = df.lev_share * np.expm1(df.r_to1550 / 1e4) * 100
+within_ic = np.array(within_ic)
+print(f"\nClock test: model without flow features + lagged 250-day fund size: IC {ic_trend:.3f} "
+      f"(without flow {ic(P.lgbm_no_lev, P.y):.3f}, with flow {real:.3f})")
+print(f"Within-year placebo (40 runs): IC mean {within_ic.mean():.3f}, 95th pct {np.quantile(within_ic, .95):.3f}, "
+      f"max {within_ic.max():.3f}; share >= real: {(within_ic >= real).mean():.3f}")
+pd.Series(within_ic).to_csv("results/placebo_within_year_ic.csv")
 by_year.to_csv("results/ic_by_year.csv")
 print(f"\nhedge beta {BETA:.2f}")

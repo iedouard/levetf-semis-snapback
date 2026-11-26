@@ -32,8 +32,8 @@ ax[0].plot(g.index, g, color=BLUE)
 ax[0].set_title("Leveraged-ETF rebalancing trade per 1% move in semiconductors")
 ax[0].set_ylabel("$ billion per 1% move")
 ax[1].plot(share.index, share, color=BLUE)
-ax[1].set_title("…as a share of a normal day's dollar volume in semiconductor stocks", fontsize=11)
-ax[1].set_ylabel("% of daily turnover")
+ax[1].set_title("…as a share of Bloomberg-reported dollar turnover of SOX stocks (likely an upper bound)", fontsize=11)
+ax[1].set_ylabel("% of reported turnover")
 for a in ax:
     a.axvspan(pd.Timestamp("2016-01-01"), pd.Timestamp("2026-11-24"), color="#f3f3f3", zorder=0, lw=0)
 ax[1].text(pd.Timestamp("2016-03-01"), share.max() * 0.92, "intraday test sample (2016–2026)", color=INK2, fontsize=9)
@@ -64,23 +64,30 @@ fig.text(0, -0.04, "SOXX. Slope of (close→next 10:00) on (15:30→close) retur
          color=INK2, fontsize=8)
 save(fig, "fig2_snapback_by_period")
 
-# ---- Fig 3 (key chart): predictive power with vs without leveraged-ETF features, vs placebo
+# ---- Fig 3 (key chart): predictive power with vs without leveraged-ETF features, vs two placebos
 P = pd.read_csv("results/preds_snap_x.csv", index_col=0, parse_dates=True)
 from scipy.stats import spearmanr
 ic_lev = spearmanr(P.lgbm, P.y)[0]; ic_no = spearmanr(P.lgbm_no_lev, P.y)[0]
 plac = pd.read_csv("results/placebo_ic.csv", index_col=0).iloc[:, 0]
-fig, ax = plt.subplots(figsize=(7, 3.8))
-ax.hist(plac, bins=14, color="#cfcfcf", edgecolor=SURF, zorder=2)
-ax.axvline(ic_no, color=GRAY, lw=2, ls="--", zorder=3)
+plac_w = pd.read_csv("results/placebo_within_year_ic.csv", index_col=0).iloc[:, 0]
+pre = d.loc[:"2017", ["y_rev", "spy_y_rev"]].dropna()
+beta = np.polyfit(pre.spy_y_rev, pre.y_rev, 1)[0]
+fig, ax = plt.subplots(figsize=(7.4, 4))
+bins = np.linspace(min(plac.min(), plac_w.min(), ic_no) - 0.002, max(plac.max(), plac_w.max(), ic_lev) + 0.002, 22)
+ax.hist(plac, bins=bins, color="#c8c8c8", edgecolor=SURF, zorder=2, label="placebo: fund size shuffled across years")
+ax.hist(plac_w, bins=bins, color=BLUE, alpha=0.55, edgecolor=SURF, zorder=2, label="placebo: fund size shuffled within each year")
+ax.axvline(ic_no, color=INK2, lw=2, ls="--", zorder=3)
 ax.axvline(ic_lev, color=ORANGE, lw=2.5, zorder=3)
-top = ax.get_ylim()[1]
-ax.text(ic_no, top * 0.97, f" without flow features\n IC {ic_no:.3f}", color=INK2, va="top", fontsize=9)
-ax.text(ic_lev, top * 0.97, f" with flow features\n IC {ic_lev:.3f}", color=INK, va="top", fontsize=9, weight="bold")
+top = ax.get_ylim()[1] * 1.25; ax.set_ylim(0, top)
+ax.text(ic_no, top * 0.98, f" without flow\n features\n IC {ic_no:.3f}", color=INK2, va="top", ha="right", fontsize=9)
+ax.text(ic_lev, top * 0.98, f" with flow\n features\n IC {ic_lev:.3f}", color=INK, va="top", fontsize=9, weight="bold")
 ax.set_xlabel("Out-of-sample information coefficient (Spearman), 2018–2026")
-ax.set_ylabel("placebo runs\n(shuffled leveraged-ETF size)"); ax.grid(axis="x", visible=False)
-ax.set_title("Leveraged-ETF flow doubles the model's predictive power")
-fig.text(0, -0.04, "LightGBM, walk-forward. Target: SOXX − 1.38×SPY return, close → next 10:00. "
-         "Real model beats 39 of 40 placebos.", color=INK2, fontsize=8)
+ax.set_ylabel("placebo runs"); ax.grid(axis="x", visible=False)
+ax.set_title("Flow features add some predictive power – mostly via fund size, not daily flow")
+ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.2), ncol=1, fontsize=8.5, labelcolor=INK2)
+beat_x = int((plac < ic_lev).sum()); beat_w = int((plac_w < ic_lev).sum())
+fig.text(0, -0.2, f"LightGBM, walk-forward. Target: SOXX − {beta:.2f}×SPY return, close → next 10:00. Real model beats "
+         f"{beat_x} of {len(plac)} across-year and {beat_w} of {len(plac_w)} within-year placebos.", color=INK2, fontsize=8)
 save(fig, "fig3_ic_vs_placebo")
 
 # ---- Fig 4: SHAP importance
@@ -105,7 +112,6 @@ fig.text(0, -0.03, "SHAP values on out-of-sample predictions, all walk-forward f
 save(fig, "fig4_shap")
 
 # ---- Fig 5: cumulative return of the market-neutral strategy, net of costs
-beta = 1.38
 pos_l = np.sign(P.lgbm); pos_n = np.sign(P.lgbm_no_lev)
 inten = d.intensity_1550.reindex(P.index).abs()
 pos_hf = pos_l.where(inten > 10, 0)
@@ -121,7 +127,8 @@ ax.axhline(0, color=INK2, lw=0.8)
 ax.set_ylabel("cumulative return, % (sum of daily bp)")
 ax.set_title("Market-neutral snapback strategy, net of 0.5 bp per side on both legs")
 ax.set_xlim(P.index.min(), P.index.max())
-fig.text(0, -0.03, "Long/short SOXX hedged with 1.38× SPY; enter at close, exit 10:00 next day. Out of sample 2018–2026.",
+fig.text(0, -0.03, f"Long/short SOXX hedged with {beta:.2f}× SPY; enter at close, exit 10:00 next day. Out of sample 2018–2026. "
+         "The 10% threshold was chosen after seeing results.",
          color=INK2, fontsize=8)
 save(fig, "fig5_equity_curves")
 print("saved figures")

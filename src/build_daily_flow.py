@@ -13,8 +13,16 @@ def sheet(name):
     return df.apply(pd.to_numeric, errors="coerce")
 
 FUNDS = {"SOXL": 3, "SOXS": -3, "USD": 2, "SSG": -2}
-idx = pd.DataFrame({k: sheet(k)["PX_LAST"] for k in ["SOX", "ICESEMIT", "DJUSSCT", "SOXX"]})
+# Trading calendar = the days the funds report (index sheets carry a few holiday rows).
+CAL = sheet("SOXL").index
+idx = pd.DataFrame({k: sheet(k)["PX_LAST"] for k in ["SOX", "ICESEMIT", "DJUSSCT", "SOXX"]}).reindex(CAL)
+# Index returns on the fund calendar. ICESEMIT has 51 missing closes (and SOX one): a return that
+# would span a gap is replaced by SOXX's return that day (SOXX tracks the same index, corr > 0.99).
 ridx = idx.pct_change(fill_method=None)
+n_fill = ridx[["SOX", "ICESEMIT", "DJUSSCT"]].isna().sum().to_dict()
+for k in ["SOX", "ICESEMIT", "DJUSSCT"]:
+    ridx[k] = ridx[k].fillna(ridx["SOXX"])
+print("index returns filled from SOXX (missing closes):", n_fill)
 
 f = {}
 for k in FUNDS:
@@ -50,7 +58,7 @@ out["sox_turnover_M"] = pd.read_excel(RAW, sheet_name="TURNOVER", header=0, skip
                         ).set_index("SOX Index")["TURNOVER"].pipe(pd.to_numeric, errors="coerce").reindex(out.index) / 1e3
 out["turnover_20d_M"] = out["sox_turnover_M"].rolling(20, min_periods=10).median().shift(1)
 out["flow_intensity"] = out["flow_total"] / out["turnover_20d_M"]   # flow as share of typical daily $ volume
-out["vix"] = sheet("VIX")["PX_LAST"].reindex(out.index)
-out = out.loc[: "2026-11-24"].dropna(subset=["r_index"])
+out["vix"] = sheet("VIX")["PX_LAST"].reindex(out.index).ffill(limit=3)
+out = out.loc["2012-01-04": "2026-11-24"]
 out.to_csv(OUT, float_format="%.6g")
 print(out.shape, out.index.min().date(), out.index.max().date())
