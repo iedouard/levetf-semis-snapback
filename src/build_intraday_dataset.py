@@ -17,13 +17,18 @@ import numpy as np
 import pandas as pd
 import exchange_calendars as xc
 
+import os
 RAW = "data/raw/alpaca_1min"
+RAW_DIRS = {"QQQ": "data/raw/alpaca_1min_qqq"}           # other symbols live in RAW
 FLOW = "data/processed/daily_flow.csv"
 OUT = "data/processed/intraday_dataset.csv"
+# Close definition: "close" = last trade of the closing-auction minute (pre-specified, main study);
+# "vwap" = volume-weighted price of that minute, dominated by the auction print (sensitivity check).
+CLOSE_MODE = os.environ.get("CLOSE_MODE", "close")
 
 
 def load(sym):
-    df = pd.concat(pd.read_parquet(f) for f in sorted(glob.glob(f"{RAW}/{sym}_*.parquet")))
+    df = pd.concat(pd.read_parquet(f) for f in sorted(glob.glob(f"{RAW_DIRS.get(sym, RAW)}/{sym}_*.parquet")))
     df["t"] = df["timestamp"].dt.tz_convert("America/New_York").dt.tz_localize(None)
     df = df.drop_duplicates("t").set_index("t").sort_index()
     m = df.index.hour * 60 + df.index.minute
@@ -35,6 +40,14 @@ def price_before(day_bars, hhmm):
     m = day_bars.index.hour * 60 + day_bars.index.minute
     sel = day_bars.close[m < hhmm]
     return sel.iloc[-1] if len(sel) else np.nan
+
+
+def auction_close(b):
+    """Official-close proxy from the bars of one session (last bar = the closing-auction minute)."""
+    last = b.iloc[-1]
+    if CLOSE_MODE == "vwap" and pd.notna(last.get("vwap", np.nan)):
+        return last["vwap"]
+    return last["close"]
 
 
 def sessions():
@@ -56,7 +69,7 @@ def daily_features(sym):
         b, m = b[m <= cm], m[m <= cm]              # regular session only, incl. the closing-auction bar
         if cm < 960:                              # early close: keep its open/close for continuity only
             rows.append(dict(date=pd.Timestamp(day), open=b.open.iloc[0], p1000=price_before(b, 600),
-                             close=b.close.iloc[-1], half=True))
+                             close=auction_close(b), half=True))
             continue
         pre = b[m < 930]                          # bars observable at 15:30
         r5 = np.log(pre.close.resample("5min").last().dropna()).diff().dropna()
@@ -67,7 +80,7 @@ def daily_features(sym):
             p1500=price_before(b, 900),
             p1530=price_before(b, 930),
             p1550=price_before(b, 950),
-            close=b.close[m <= 960].iloc[-1],
+            close=auction_close(b),
             hi_1530=pre.high.max(), lo_1530=pre.low.min(),
             rv_1530=np.sqrt((r5 ** 2).sum()) * 1e4,
             vol_1530=pre.volume.sum(),
@@ -100,11 +113,11 @@ def daily_features(sym):
     return out
 
 
-def main():
-    flow = pd.read_csv(FLOW, index_col=0, parse_dates=True)
-    soxx = daily_features("SOXX")
+def assemble(sym, flow):
+    """Join the traded ETF's daily features, SPY's, and a daily flow table into one modelling table."""
+    base = daily_features(sym)
     spy = daily_features("SPY").add_prefix("spy_")
-    df = soxx.join(spy, how="inner").join(
+    df = base.join(spy, how="inner").join(
         flow[["gamma_total", "turnover_20d_M", "flow_total", "vix"]], how="left")
     df["vix_prev"] = df.pop("vix").shift(1)
     # Estimated rebalancing demand implied at 15:30 ($M): gamma ($M per 1%) x return so far (%)
@@ -116,7 +129,12 @@ def main():
     df["opex"] = ((idx.weekday == 4) & (idx.day >= 15) & (idx.day <= 21)).astype(int)
     df["month_end"] = (idx.to_series().groupby([idx.year, idx.month]).transform("max") == idx).astype(int)
     df["dow"] = idx.weekday
-    df = df.dropna(subset=["r_to1530", "y_late", "gamma_total"])
+    return df.dropna(subset=["r_to1530", "y_late", "gamma_total"])
+
+
+def main():
+    flow = pd.read_csv(FLOW, index_col=0, parse_dates=True)
+    df = assemble("SOXX", flow)
     df.to_csv(OUT, float_format="%.6g")
     print(df.shape, df.index.min().date(), df.index.max().date())
     print(df[["r_to1530", "y_late", "y_overnight", "intensity_1530", "lev_share"]].describe().round(2))

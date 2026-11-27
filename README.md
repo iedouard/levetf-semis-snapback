@@ -11,10 +11,12 @@ those moves reverse, and evaluates a LightGBM signal out of sample and after cos
 |---|---|---|
 | `data/raw/Capstone_LevETF_Semis_Bloomberg_2012-2026.xlsx` | Bloomberg (BDH) | Daily shares outstanding (unadjusted), NAV, AUM, price, volume for 4 leveraged ETFs; SOXX, SOX, ICESEMIT, DJUSSCT, VIX; SOX/ICESEMIT dollar turnover; 5-min bars since May 2026 (used only for validation) |
 | `data/raw/alpaca_1min/*.parquet` | Alpaca (SIP feed, split-adjusted) | 1-minute bars 2016–2026 for SOXX, SOXL, SOXS, SPY; downloaded with `notebooks/01_download_alpaca_intraday.ipynb` |
+| `data/raw/alpaca_1min_qqq/*.parquet` | Alpaca | QQQ 1-minute bars 2016–2026; `notebooks/02_download_alpaca_qqq.ipynb` |
+| `data/raw/ndx/*.xlsx` | Bloomberg (BDH) | TQQQ, SQQQ, QLD, QID, PSQ fund data; NDX, QQQ, NDX turnover |
 
 Bloomberg data cannot be redistributed; the workbook layout is documented in `src/build_daily_flow.py`.
 
-## Pipeline (`./run_all.sh`, about 90 seconds)
+## Pipeline (`./run_all.sh`, about 6 minutes)
 1. `build_daily_flow.py` – AUM = unadjusted shares × NAV; matches each fund to the index it tracked
    (SOXL/SOXS: SOX until Sep-2021, ICESEMIT after; USD/SSG: DJUSSCT). Rebalancing trade
    = Σ AUM(t−1)·L(L−1)·index return. Uses the funds' trading calendar; index returns that span a
@@ -28,7 +30,12 @@ Bloomberg data cannot be redistributed; the workbook layout is documented in `sr
 5. `backtest.py` – signals with transaction costs, Sharpe, drawdown, hit rate.
 6. `robustness.py` – IC by year, block bootstrap, across-year and within-year placebos with shuffled
    leveraged-ETF size, a regime "clock" control, high-flow-only trading.
-7. `figures.py` – figures in `figures/`.
+7. `extensions.py` – pre-registered extensions: flow net of creations, HMM regime feature.
+8. `replication_ndx.py` – pre-registered Nasdaq-100 replication (run with CLOSE_MODE=close and =vwap).
+9. `sensitivity_close.py` – closing price measured by the auction-minute VWAP (SOXX).
+10. `figures.py` – figures in `figures/`.
+
+Pre-specified tests are listed in `PREREGISTRATION.md`.
 
 Look-ahead controls: fund size and liquidity use t−1 data only; trading decisions use information
 up to 15:50 (market-on-close cutoff); every test year is predicted by a model trained on earlier years.

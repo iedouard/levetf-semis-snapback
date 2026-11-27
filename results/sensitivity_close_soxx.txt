@@ -1,0 +1,9 @@
+SOXX, close = vwap of the auction minute; 2718 days, beta 1.39
+snapback 2016-19: reversed 9% (t = -0.6)
+snapback 2020-21: reversed 56% (t = -2.7)
+snapback 2022-26: reversed 45% (t = -3.4)
+lgbm: IC 0.038, Sharpe 0bp 0.64, 1bp -0.05
+lgbm_no_lev: IC 0.036, Sharpe 0bp 0.53, 1bp -0.16
+extreme-flow rule cost 0bp: 12.56 bp/trade, Sharpe 0.66
+extreme-flow rule cost 1bp: 7.79 bp/trade, Sharpe 0.41
+extreme-flow rule cost 2bp: 3.02 bp/trade, Sharpe 0.16

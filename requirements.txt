@@ -7,6 +7,7 @@ exchange_calendars>=4.5
 statsmodels>=0.14
 scikit-learn>=1.4
 lightgbm>=4.3
+hmmlearn>=0.3
 shap>=0.45
 matplotlib>=3.8
 alpaca-py>=0.30   # only for notebooks/01_download_alpaca_intraday.ipynb
