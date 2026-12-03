@@ -16,7 +16,7 @@ those moves reverse, and evaluates a LightGBM signal out of sample and after cos
 
 Bloomberg data cannot be redistributed; the workbook layout is documented in `src/build_daily_flow.py`.
 
-## Pipeline (`./run_all.sh`, about 6 minutes)
+## Pipeline (bash run_all.sh, about 5 minutes)
 1. `build_daily_flow.py` – AUM = unadjusted shares × NAV; matches each fund to the index it tracked
    (SOXL/SOXS: SOX until Sep-2021, ICESEMIT after; USD/SSG: DJUSSCT). Rebalancing trade
    = Σ AUM(t−1)·L(L−1)·index return. Uses the funds' trading calendar; index returns that span a
