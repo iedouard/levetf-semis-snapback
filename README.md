@@ -14,7 +14,7 @@ those moves reverse, and evaluates a LightGBM signal out of sample and after cos
 | `data/raw/alpaca_1min_qqq/*.parquet` | Alpaca | QQQ 1-minute bars 2016–2026; `notebooks/02_download_alpaca_qqq.ipynb` |
 | `data/raw/ndx/*.xlsx` | Bloomberg (BDH) | TQQQ, SQQQ, QLD, QID, PSQ fund data; NDX, QQQ, NDX turnover |
 
-Bloomberg data cannot be redistributed; the workbook layout is documented in `src/build_daily_flow.py`.
+Bloomberg and Alpaca data cannot be redistributed. Every ticker, field, date range and Bloomberg setting is listed in `DATA.md`; the data are available to the course instructor on request.
 
 ## Pipeline (bash run_all.sh, about 5 minutes)
 1. `build_daily_flow.py` – AUM = unadjusted shares × NAV; matches each fund to the index it tracked
