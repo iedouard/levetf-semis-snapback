@@ -19,36 +19,44 @@ year
                                                                                                    check                    value
 0                                                              SOXL: shares x NAV / total assets, median                      1.0
 1                                                                    SOXL: total assets field first date               2012-01-31
-2                                                    SOXL: median |tracking error| vs matched index (bp)                      2.0
-3                                                              SOXS: shares x NAV / total assets, median                      1.0
-4                                                                    SOXS: total assets field first date               2012-01-31
-5                                                    SOXS: median |tracking error| vs matched index (bp)                      2.0
-6                                                               USD: shares x NAV / total assets, median                      1.0
-7                                                                     USD: total assets field first date               2012-01-03
-8                                                     USD: median |tracking error| vs matched index (bp)                      1.2
-9                                                               SSG: shares x NAV / total assets, median                      1.0
-10                                                                    SSG: total assets field first date               2012-01-03
-11                                                    SSG: median |tracking error| vs matched index (bp)                      1.7
-12                                 median |tracking error| by fund and year after matching: min-max (bp)                  0.4-5.8
-13                                                                 SOXL median |TE| vs SOX, 2021-08 (bp)                      1.4
-14                                                            SOXL median |TE| vs ICESEMIT, 2021-08 (bp)                     11.8
-15                                                                 SOXL median |TE| vs SOX, 2021-09 (bp)                     17.8
-16                                                            SOXL median |TE| vs ICESEMIT, 2021-09 (bp)                      0.8
-17                                                        ICESEMIT missing closes in the Bloomberg sheet                       51
-18                                              ICESEMIT: fund trading days after launch without a close                        2
-19                                                           SOX reported volume, 2012 median (M shares)                     48.0
-20                                                               SOX reported turnover, 2012 median ($M)                    987.0
-21                                                                   NYSE early-close sessions 2016-2026                       21
-22  SOXX: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
-23  SOXL: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
-24  SOXS: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
-25   SPY: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
-26                                                                                  intraday sample days                     2718
-27                                                                      intraday sample first / last day  2016-01-05 / 2026-11-24
-28                                             Alpaca 16:00 close vs Bloomberg close, median |diff| (bp)                      0.8
-29                                                          Alpaca vs Bloomberg daily return correlation                    0.998
-30                                           Alpaca vs Bloomberg 5-min return correlation (2026 overlap)                    0.986
-31                                                                      5-min overlap: number of returns                     9856
+2                                                                 SOXL: total assets reported daily from               2014-06-23
+3                                                      SOXL: reverse splits 2012-2026 (NAV jumps > 1.8x)                        0
+4                                                    SOXL: median |tracking error| vs matched index (bp)                      2.0
+5                                                              SOXS: shares x NAV / total assets, median                      1.0
+6                                                                    SOXS: total assets field first date               2012-01-31
+7                                                                 SOXS: total assets reported daily from               2014-06-23
+8                                                      SOXS: reverse splits 2012-2026 (NAV jumps > 1.8x)                        9
+9                                                    SOXS: median |tracking error| vs matched index (bp)                      2.0
+10                                                              USD: shares x NAV / total assets, median                      1.0
+11                                                                    USD: total assets field first date               2012-01-03
+12                                                                 USD: total assets reported daily from               2012-01-03
+13                                                      USD: reverse splits 2012-2026 (NAV jumps > 1.8x)                        0
+14                                                    USD: median |tracking error| vs matched index (bp)                      1.2
+15                                                              SSG: shares x NAV / total assets, median                      1.0
+16                                                                    SSG: total assets field first date               2012-01-03
+17                                                                 SSG: total assets reported daily from               2012-01-03
+18                                                      SSG: reverse splits 2012-2026 (NAV jumps > 1.8x)                        9
+19                                                    SSG: median |tracking error| vs matched index (bp)                      1.7
+20                                 median |tracking error| by fund and year after matching: min-max (bp)                  0.4-5.8
+21                                                                 SOXL median |TE| vs SOX, 2021-08 (bp)                      1.4
+22                                                            SOXL median |TE| vs ICESEMIT, 2021-08 (bp)                     11.8
+23                                                                 SOXL median |TE| vs SOX, 2021-09 (bp)                     17.8
+24                                                            SOXL median |TE| vs ICESEMIT, 2021-09 (bp)                      0.8
+25                                                        ICESEMIT missing closes in the Bloomberg sheet                       51
+26                                              ICESEMIT: fund trading days after launch without a close                        2
+27                                                           SOX reported volume, 2012 median (M shares)                     48.0
+28                                                               SOX reported turnover, 2012 median ($M)                    987.0
+29                                                                   NYSE early-close sessions 2016-2026                       21
+30  SOXX: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+31  SOXL: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+32  SOXS: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+33   SPY: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+34                                                                                  intraday sample days                     2718
+35                                                                      intraday sample first / last day  2016-01-05 / 2026-11-24
+36                                             Alpaca 16:00 close vs Bloomberg close, median |diff| (bp)                      0.8
+37                                                          Alpaca vs Bloomberg daily return correlation                    0.998
+38                                           Alpaca vs Bloomberg 5-min return correlation (2026 overlap)                    0.986
+39                                                                      5-min overlap: number of returns                     9856
 
 T2 reversal
      period     n  share reversed %    t  95% CI low %  95% CI high %

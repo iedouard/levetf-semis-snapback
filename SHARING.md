@@ -12,14 +12,14 @@ Neither licence allows the raw data, or daily series derived from it, to be redi
 | Output | Content | Level |
 | --- | --- | --- |
 | `results/tables/T1_flow_by_year.csv` | Rebalancing trade and flow intensity by year | Yearly aggregates |
-| `results/tables/T2`–`T5`, `results/backtest_*.csv`, `results/extensions_e2_e3.csv`, `results/high_flow_trading.csv` | IC, Sharpe ratios, returns per trade, drawdowns, hit rates | Full-sample or subsample aggregates |
+| `results/tables/T2_*.csv` to `T5_*.csv`, `results/backtest_*.csv`, `results/extensions_e2_e3.csv`, `results/high_flow_trading.csv` | Reversal shares, IC, Sharpe ratios, returns per trade, drawdowns, hit rates | Full-sample or subsample aggregates |
 | `results/baseline_regressions.csv`, `results/intensity_buckets.csv` | Regression coefficients, t-statistics, bucket means | Aggregates |
 | `results/ic_by_year.csv`, `results/placebo_*.csv` | Yearly IC and placebo-run IC or Sharpe | Aggregates per year or per run |
 | `results/tables/shap_importance.csv` | Mean absolute SHAP value per feature | Aggregate |
 | `results/tables/data_validation.csv`, `results/key_numbers.csv` | Data checks and in-text numbers | Aggregates |
 | `results/*.txt` | Console logs of each step | Aggregates only |
-| `figures/fig2`–`fig5` | Reversal shares, IC vs placebos, SHAP, cumulative strategy returns | Aggregates and performance results |
-| `figures/fig1` | 20-day median of the estimated trade per 1% move, 2012–2026 | Smoothed derived series, shown in the manuscript; underlying daily values not shared |
+| `figures/fig2_*.png` to `fig5_*.png` | Reversal shares, IC vs placebos, SHAP, cumulative strategy returns | Aggregates and performance results |
+| `figures/fig1_flow_growth.png` | 20-day median of the estimated trade per 1% move, 2012–2026 | Smoothed derived series, shown in the manuscript; underlying daily values not shared |
 
 ## Not shared (flagged)
 

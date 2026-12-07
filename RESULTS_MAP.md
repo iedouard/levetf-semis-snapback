@@ -9,7 +9,7 @@ Paths are relative to the repository root. Files named without a folder (`T*`, `
 | Abstract – 44–56% reversed since 2020, 13% before | `T2_reversal_by_period.csv` | `manuscript_tables.py` (also Figure 2) |
 | Abstract – IC 0.050 vs 0.035, 90% CI [0.000, 0.030], 30 of 40 within-year placebos, 2,218 days | `results/robustness.txt`; `T4_market_neutral.csv`; `results/key_numbers.csv` | `robustness.py`, `manuscript_tables.py` |
 | **§2.1** data table | `DATA.md` (pull specification) | – |
-| **§2.2** shares × NAV = total assets on median day; tracking error 1 → 18 bp (SOX) and 0.8 bp (ICESEMIT) in Aug/Sep 2021; 0.4–6 bp after matching; 51 missing ICESEMIT closes; 48M shares implied volume (2012); index switch date | `data_validation.csv`; `results/log_build_daily_flow.txt` | `manuscript_tables.py`, `build_daily_flow.py` |
+| **§2.2** nine SOXS reverse splits; shares × NAV = total assets on median day; total assets monthly before mid-2014 (SOXL/SOXS); tracking error 1 → 18 bp (SOX) and 0.8 bp (ICESEMIT) in Aug/Sep 2021; 0.4–6 bp after matching; 51 missing ICESEMIT closes; 48M shares implied volume (2012); index switch date | `data_validation.csv`; `results/log_build_daily_flow.txt` | `manuscript_tables.py`, `build_daily_flow.py` |
 | §2.2 21 early-close days | `data_validation.csv` | `manuscript_tables.py` |
 | **§2.3** close within 0.8 bp of Bloomberg; daily correlation 0.998; 5-minute correlation 0.986; 2,718 days, 5 Jan 2016 – 24 Nov 2026; beta 1.39 | `data_validation.csv`; `results/key_numbers.csv` | `manuscript_tables.py` |
 | **§3.1** table (trade per 1% move, median trade, intensity) | `T1_flow_by_year.csv` (all years; the manuscript shows a subset) | `manuscript_tables.py` |

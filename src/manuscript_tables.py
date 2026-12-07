@@ -79,6 +79,12 @@ for k in FUNDS:
     ratio = (s.EQY_SH_OUT * s.FUND_NET_ASSET_VAL / s.FUND_TOTAL_ASSETS).dropna()
     val.append({"check": f"{k}: shares x NAV / total assets, median", "value": round(ratio.median(), 3)})
     val.append({"check": f"{k}: total assets field first date", "value": str(s.FUND_TOTAL_ASSETS.first_valid_index().date())})
+    has = s.FUND_TOTAL_ASSETS.notna().astype(int)
+    run = has.rolling(20).sum()                                   # first 20 consecutive daily values
+    val.append({"check": f"{k}: total assets reported daily from", "value":
+                str(has.index[has.index.get_loc(run[run == 20].index.min()) - 19].date())})
+    nav_jump = s.FUND_NET_ASSET_VAL / s.FUND_NET_ASSET_VAL.shift()
+    val.append({"check": f"{k}: reverse splits 2012-2026 (NAV jumps > 1.8x)", "value": int((nav_jump > 1.8).sum())})
     val.append({"check": f"{k}: median |tracking error| vs matched index (bp)",
                 "value": round(flow[f"te_{k}_bp"].abs().median(), 1)})
 te_fy = pd.DataFrame({k: flow[f"te_{k}_bp"].abs().groupby(flow.index.year).median() for k in FUNDS})

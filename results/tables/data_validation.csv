@@ -1,15 +1,23 @@
 check,value
 "SOXL: shares x NAV / total assets, median",1.0
 SOXL: total assets field first date,2012-01-31
+SOXL: total assets reported daily from,2014-06-23
+SOXL: reverse splits 2012-2026 (NAV jumps > 1.8x),0
 SOXL: median |tracking error| vs matched index (bp),2.0
 "SOXS: shares x NAV / total assets, median",1.0
 SOXS: total assets field first date,2012-01-31
+SOXS: total assets reported daily from,2014-06-23
+SOXS: reverse splits 2012-2026 (NAV jumps > 1.8x),9
 SOXS: median |tracking error| vs matched index (bp),2.0
 "USD: shares x NAV / total assets, median",1.0
 USD: total assets field first date,2012-01-03
+USD: total assets reported daily from,2012-01-03
+USD: reverse splits 2012-2026 (NAV jumps > 1.8x),0
 USD: median |tracking error| vs matched index (bp),1.2
 "SSG: shares x NAV / total assets, median",1.0
 SSG: total assets field first date,2012-01-03
+SSG: total assets reported daily from,2012-01-03
+SSG: reverse splits 2012-2026 (NAV jumps > 1.8x),9
 SSG: median |tracking error| vs matched index (bp),1.7
 median |tracking error| by fund and year after matching: min-max (bp),0.4-5.8
 "SOXL median |TE| vs SOX, 2021-08 (bp)",1.4

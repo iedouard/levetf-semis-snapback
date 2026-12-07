@@ -2,7 +2,7 @@
 
 Flow_t = sum_i AUM_{i,t-1} * L_i * (L_i - 1) * r_{index(i),t}
 AUM is reconstructed as unadjusted shares outstanding x NAV (Bloomberg FUND_TOTAL_ASSETS
-starts only in mid-2014). Each fund is matched to the index it tracked on that date.
+is only monthly for SOXL/SOXS before mid-2014). Each fund is matched to the index it tracked on that date.
 """
 import numpy as np, pandas as pd, sys
 RAW = sys.argv[1]; OUT = sys.argv[2]
