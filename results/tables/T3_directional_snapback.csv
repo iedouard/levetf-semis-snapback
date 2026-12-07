@@ -1,0 +1,7 @@
+strategy,Sharpe,bp/trade,maxDD %,trades
+Always long overnight (benchmark),0.63,6.55,-52.1,2218
+"LightGBM, every day",0.63,6.55,-56.9,2218
+"LightGBM, most confident 30% of days",0.8,16.32,-24.1,784
+"LightGBM without flow features, most confident 30%",0.87,19.12,-25.5,684
+Simple OLS on the day's move and the 15:30-15:50 move,0.77,7.97,-75.4,2218
+"OLS, all features",0.08,0.79,-93.3,2218

@@ -1,0 +1,32 @@
+section,item,value
+2.3,SOXX hedge beta (2016-17),1.39
+3.1,SOXL share of rebalancing trade 2022-26 (%),81.0
+3.1,SOXS share of rebalancing trade 2022-26 (%),16.0
+3.1,largest selling day,2026-11-05
+3.1,largest day: index return (%),-12.9
+3.1,largest day: estimated trade ($bn),-23.2
+3.1,largest day: trade / 20d median reported turnover (%),72.0
+3.1,30 Oct 2026: estimated trade ($bn),-16.3
+Abstract,"trade per 1% move, 2012 year end ($M)",10.0
+Abstract,"trade per 1% move, last day ($M)",1157.0
+3.2,"late return on r_to1530 + intensity, all variables winsorized 1/99: intensity t",-3.6
+3.3,LightGBM long share (%),92.0
+3.3,simple OLS long share (%),88.0
+3.3,LightGBM short trades: mean gross return (bp),-0.05
+3.3,"simple OLS short trades: mean return, gross (bp)",5.7
+3.3,"Sharpe difference simple OLS - always long, 1 bp",0.14
+3.3,bootstrap p (difference <= 0),0.32
+3.3,"15:30-close follow-the-flow Sharpe, 1 bp",-0.72
+3.3,"15:30-close Gao momentum Sharpe, 1 bp",-1.04
+3.3,15:30-close fade |intensity|>5%: gross bp/trade,2.9
+3.3,15:30-close fade |intensity|>5%: Sharpe 0 bp,0.53
+3.3,15:30-close fade |intensity|>5%: Sharpe 1 bp,0.16
+3.4,years with positive IC gain from flow features,"2020, 2021, 2022, 2026"
+3.4,years with negative LightGBM IC,"2019, 2023"
+3.4,across-year placebos beaten (of 40),40
+3.4,across-year placebo mean IC,0.037
+3.4,within-year placebos beaten (of 40),30
+3.4,within-year placebo mean IC,0.046
+3.4,IC difference with - without flow features,0.015
+3.4,bootstrap 90% CI and clock-test IC,see results/robustness.txt
+3.4,SHAP rank 1 / rank 2 (market-neutral model),lev_share / intensity_1530

@@ -65,7 +65,7 @@ fig.text(0, -0.04, "SOXX. Slope of (close→next 10:00) on (15:30→close) retur
 save(fig, "fig2_snapback_by_period")
 
 # ---- Fig 3 (key chart): predictive power with vs without leveraged-ETF features, vs two placebos
-P = pd.read_csv("results/preds_snap_x.csv", index_col=0, parse_dates=True)
+P = pd.read_csv("data/derived/preds_snap_x.csv", index_col=0, parse_dates=True)
 from scipy.stats import spearmanr
 ic_lev = spearmanr(P.lgbm, P.y)[0]; ic_no = spearmanr(P.lgbm_no_lev, P.y)[0]
 plac = pd.read_csv("results/placebo_ic.csv", index_col=0).iloc[:, 0]
@@ -91,7 +91,7 @@ fig.text(0, -0.2, f"LightGBM, walk-forward. Target: SOXX − {beta:.2f}×SPY ret
 save(fig, "fig3_ic_vs_placebo")
 
 # ---- Fig 4: SHAP importance
-s = pd.read_csv("results/shap_snap_x.csv", index_col=0)
+s = pd.read_csv("data/derived/shap_snap_x.csv", index_col=0)
 labels = {"intensity_1530": "flow intensity at 15:30", "lev_share": "leveraged-ETF size / liquidity",
           "vol_ratio_1530": "relative volume today", "intensity_1550": "flow intensity at 15:50",
           "spy_r_to1550": "S&P 500 return today", "vix_prev": "VIX (previous close)", "rv_1530": "realized volatility",

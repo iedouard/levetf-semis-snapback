@@ -1,8 +1,8 @@
 # Data
 
-The raw data are licensed (Bloomberg, Alpaca) and are not included in this repository.
-**They are available to the course instructor on request** (contact the author). This file lists
-exactly what was pulled, so the dataset can be rebuilt by anyone with the same access.
+The raw data are licensed (Bloomberg, Alpaca) and are not included in this repository (see
+`SHARING.md`). This file lists exactly what was pulled, so the dataset can be rebuilt by anyone
+with the same access.
 
 Place the files as follows before running `bash run_all.sh`:
 
@@ -58,6 +58,11 @@ split-adjusted, 1 January 2016 – 24 November 2026, one parquet file per symbol
 
 ## 3. Checks run on the data
 
+All checks below are recomputed by `src/manuscript_tables.py` into `results/tables/data_validation.csv`.
+
 - Shares × NAV matches Bloomberg's `FUND_TOTAL_ASSETS` on the median day (ratio 1.000).
+- Median absolute tracking error after index matching: 0.4–5.8 bp per fund and year.
+- ICESEMIT: 51 missing closes in the sheet, 2 of them on fund trading days (filled from SOXX).
 - 2,740 Alpaca sessions per symbol, equal to the NYSE calendar; no duplicate bars or non-positive prices.
-- SOXX close (16:00 bar) vs Bloomberg close: median absolute difference 0.8 bp; daily return correlation 0.999.
+- SOXX close (16:00 bar) vs Bloomberg close: median absolute difference 0.8 bp; daily return correlation 0.998;
+  5-minute return correlation 0.986 over the May–November 2026 overlap.

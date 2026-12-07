@@ -125,4 +125,4 @@ if __name__ == "__main__":
         for c in [0, 1, 2]:
             r = pos * P.y - 2 * c * (1 + BETA) * a
             print(f"   cost {c}bp: {r[a].mean():.2f} bp/trade, Sharpe {r.mean() / r.std() * np.sqrt(252):.2f}")
-    P.to_csv(f"results/preds_ndx_{MODE}.csv", float_format="%.5g")
+    P.to_csv(f"data/derived/preds_ndx_{MODE}.csv", float_format="%.5g")

@@ -88,14 +88,14 @@ def walk_forward_ols(target, feats, years=range(2018, 2027)):
 
 def run(target, feats, base_feats, tag):
     P = pd.DataFrame(index=df.index)
-    P["lgbm"], nt = walk_forward(target, feats, shap_out=f"results/shap_{tag}.csv")
+    P["lgbm"], nt = walk_forward(target, feats, shap_out=f"data/derived/shap_{tag}.csv")
     P["lgbm_no_lev"], _ = walk_forward(target, base_feats)
     P["ols_all"] = walk_forward_ols(target, feats)
     simple = {"snap": ["y_mid", "r_to1550"], "snap_x": ["y_mid", "r_to1550", "rel_to1550"]}.get(tag, ["r_first30", "r_to1530"])
     P["ols_simple"] = walk_forward_ols(target, simple)
     P["y"] = df[target]
     P = P[P.index.year >= 2018].dropna(subset=["lgbm", "y"])
-    P.to_csv(f"results/preds_{tag}.csv", float_format="%.5g")
+    P.to_csv(f"data/derived/preds_{tag}.csv", float_format="%.5g")
     print(tag, "trees per fold:", json.dumps(nt))
     return P
 

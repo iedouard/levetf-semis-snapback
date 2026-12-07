@@ -35,7 +35,7 @@ def top_quantile(pred, q=0.7, win=250):
 
 
 def evaluate(tag, rules, costs=(0, 1, 2)):
-    P = pd.read_csv(f"results/preds_{tag}.csv", index_col=0, parse_dates=True)
+    P = pd.read_csv(f"data/derived/preds_{tag}.csv", index_col=0, parse_dates=True)
     y = P.y
     print(f"\n=== {tag}: {P.index.min().date()} to {P.index.max().date()}, {len(P)} days (out of sample)")
     fit = []

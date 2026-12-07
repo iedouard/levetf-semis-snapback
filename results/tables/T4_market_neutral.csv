@@ -1,0 +1,6 @@
+model,IC,gross bp/trade,Sharpe 0 bp,Sharpe 0.5 bp,maxDD 0.5 bp (pp),Sharpe 1 bp,Sharpe 2 bp
+"LightGBM, with flow features",0.05,5.1,0.72,0.38,-53.0,0.04,-0.64
+"LightGBM, without flow features",0.035,5.4,0.77,0.43,-34.0,0.09,-0.59
+"OLS, all features",0.058,4.9,0.7,0.36,-40.0,0.02,-0.66
+"OLS, without flow features",0.048,5.3,0.75,0.41,-52.0,0.07,-0.6
+Rule: fade the semis-vs-SPY move,0.054,4.1,0.58,0.24,-45.0,-0.1,-0.78

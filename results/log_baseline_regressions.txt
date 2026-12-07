@@ -1,0 +1,28 @@
+coef (t-stat), Newey-West 5 lags; returns in bp, intensity in % of daily semis turnover
+
+                               n  R2 %      r_first30       r_to1530 intensity_1530    r_1500_1530       pullback   spy_r_to1530         y_late
+model                                                                                                                                          
+A1 Gao: y_late ~ r_first30  2718  0.05  +0.007 (+0.6)                                                                                          
+A2 y_late ~ r_to1530        2718  0.01                 +0.003 (+0.3)                                                                           
+A3 + intensity              2718  0.55                 +0.034 (+1.4)  -0.944 (-1.7)                                                            
+A4 + pullback, controls     2718  0.91                 +0.030 (+1.3)  -0.944 (-1.7)  +0.070 (+1.4)  +0.009 (+0.3)                              
+A3 2016-19                   996  1.35                 +0.045 (+1.8)  -2.135 (-1.3)                                                            
+A3 2020-21                   502  1.96                 +0.063 (+0.7)  -1.215 (-0.4)                                                            
+A3 2022-26                  1220  0.45                 -0.020 (-0.7)  +0.165 (+0.3)                                                            
+A5 semis-excess late ret    2718  0.57                 +0.017 (+2.3)  -0.549 (-2.8)                                                            
+P1 SPY placebo              2718  0.02                                -0.036 (-0.2)                                +0.005 (+0.2)               
+B1 overnight ~              2717  2.40                 -0.042 (-0.9)  +0.460 (+0.5)                                               -0.435 (-3.0)
+B2 close->next 10:00        2717  2.17                 -0.088 (-2.2)  +1.778 (+2.1)                                               -0.436 (-4.1)
+B2 2016-19                   996  0.23                 -0.062 (-0.8)  +3.261 (+0.6)                                               -0.110 (-0.8)
+B2 2020-21                   502  5.90                 -0.051 (-0.8)  +0.714 (+0.3)                                               -0.543 (-2.7)
+B2 2022-26                  1219  2.50                 -0.282 (-1.8)  +5.889 (+1.9)                                               -0.454 (-3.3)
+
+Sign-aligned returns by intensity quintile (positive late = continues with day's move; negative rev = snapback)
+
+              n  abs_intensity  abs_r_to1530  late_with_move_bp  late_tstat  rev_with_move_bp  rev_tstat
+int_bucket                                                                                              
+Q1 low      544           0.31         25.38               2.11        1.55              8.22       1.66
+Q2          543           1.10         76.14               0.63        0.41              1.05       0.18
+Q3          544           2.68        130.91               1.67        0.87             11.40       1.84
+Q4          543           5.98        185.55               0.27        0.11              4.95       0.67
+Q5 high     544          15.02        348.21              -4.48       -1.76             -8.64      -1.06

@@ -1,0 +1,33 @@
+check,value
+"SOXL: shares x NAV / total assets, median",1.0
+SOXL: total assets field first date,2012-01-31
+SOXL: median |tracking error| vs matched index (bp),2.0
+"SOXS: shares x NAV / total assets, median",1.0
+SOXS: total assets field first date,2012-01-31
+SOXS: median |tracking error| vs matched index (bp),2.0
+"USD: shares x NAV / total assets, median",1.0
+USD: total assets field first date,2012-01-03
+USD: median |tracking error| vs matched index (bp),1.2
+"SSG: shares x NAV / total assets, median",1.0
+SSG: total assets field first date,2012-01-03
+SSG: median |tracking error| vs matched index (bp),1.7
+median |tracking error| by fund and year after matching: min-max (bp),0.4-5.8
+"SOXL median |TE| vs SOX, 2021-08 (bp)",1.4
+"SOXL median |TE| vs ICESEMIT, 2021-08 (bp)",11.8
+"SOXL median |TE| vs SOX, 2021-09 (bp)",17.8
+"SOXL median |TE| vs ICESEMIT, 2021-09 (bp)",0.8
+ICESEMIT missing closes in the Bloomberg sheet,51
+ICESEMIT: fund trading days after launch without a close,2
+"SOX reported volume, 2012 median (M shares)",48.0
+"SOX reported turnover, 2012 median ($M)",987.0
+NYSE early-close sessions 2016-2026,21
+SOXX: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices,2740 / 2740 / 0 / 0
+SOXL: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices,2740 / 2740 / 0 / 0
+SOXS: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices,2740 / 2740 / 0 / 0
+SPY: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices,2740 / 2740 / 0 / 0
+intraday sample days,2718
+intraday sample first / last day,2016-01-05 / 2026-11-24
+"Alpaca 16:00 close vs Bloomberg close, median |diff| (bp)",0.8
+Alpaca vs Bloomberg daily return correlation,0.998
+Alpaca vs Bloomberg 5-min return correlation (2026 overlap),0.986
+5-min overlap: number of returns,9856

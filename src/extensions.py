@@ -126,7 +126,7 @@ def stats(pred, y, mask=None):
 
 
 if __name__ == "__main__":
-    P = pd.read_csv("results/preds_snap_x.csv", index_col=0, parse_dates=True)
+    P = pd.read_csv("data/derived/preds_snap_x.csv", index_col=0, parse_dates=True)
     y = P.y
     print(f"beta {BETA:.2f}; corr(L x creations_t, rebalancing_t) = "
           f"{cr_total.reindex(df.index).corr(df.flow_total):.2f}; autocorr of creations = {cr_total.autocorr(1):.2f}")
@@ -149,7 +149,7 @@ if __name__ == "__main__":
     print(f"\nHigh-volatility state (out of sample): {high.mean():.0%} of days")
     print(tab.to_string(index=False))
     tab.to_csv("results/extensions_e2_e3.csv", index=False)
-    pd.DataFrame(res).assign(y=y, p_high=p_oos).to_csv("results/preds_extensions.csv", float_format="%.5g")
+    pd.DataFrame(res).assign(y=y, p_high=p_oos).to_csv("data/derived/preds_extensions.csv", float_format="%.5g")
 
 
 def block_bootstrap_sharpe_diff(pa, pb, y, n=2000, seed=11):
@@ -167,7 +167,7 @@ def block_bootstrap_sharpe_diff(pa, pb, y, n=2000, seed=11):
 
 
 if __name__ == "__main__":
-    E = pd.read_csv("results/preds_extensions.csv", index_col=0, parse_dates=True)
+    E = pd.read_csv("data/derived/preds_extensions.csv", index_col=0, parse_dates=True)
     for a, b in [("E2: with net flow", "Main: with gross flow"), ("E2: with net flow", "Main: without flow")]:
         d0, lo, hi, p = block_bootstrap_sharpe_diff(E[a], E[b], E.y)
         print(f"Sharpe difference {a} minus {b}: {d0:+.2f}, 90% CI [{lo:+.2f}, {hi:+.2f}], P(<=0) = {p:.3f}")

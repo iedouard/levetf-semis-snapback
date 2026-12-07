@@ -1,0 +1,17 @@
+=== Nasdaq-100 replication, close = vwap; 2718 days, beta 1.10
+trade per 1% move ($M, year end): {2016: 177.0, 2019: 466.0, 2021: 1587.0, 2023: 1771.0, 2026: 2219.0}
+median |intensity| % by year: {2016: 0.76, 2017: 0.49, 2018: 1.14, 2019: 1.25, 2020: 1.92, 2021: 1.96, 2022: 5.08, 2023: 3.41, 2024: 2.63, 2025: 2.07, 2026: 2.71}
+Q1 2016-19: reversed 13% (t = -1.0)
+Q1 2020-21: reversed 55% (t = -2.2)
+Q1 2022-26: reversed 25% (t = -1.9)
+Q2 IC with flow 0.001, without -0.007; diff 90% CI [-0.010, 0.027], P(<=0) = 0.230; n = 2218
+   lgbm Sharpe 0bp: 0.11  gross bp 0.27
+   lgbm Sharpe 1bp: -1.54
+   lgbm_no_lev Sharpe 0bp: -0.23  gross bp -0.60
+   lgbm_no_lev Sharpe 1bp: -1.88
+Q3 across-year placebo: mean IC -0.007, 95th pct 0.003; real beats 35 of 40
+Q3 within-year placebo: mean IC -0.004, 95th pct 0.005; real beats 34 of 40
+Q4 rule: 86 trading days (by year {2018: 0, 2019: 0, 2020: 2, 2021: 2, 2022: 40, 2023: 17, 2024: 10, 2025: 8, 2026: 7})
+   cost 0bp: 4.32 bp/trade, Sharpe 0.25
+   cost 1bp: 0.11 bp/trade, Sharpe 0.01
+   cost 2bp: -4.09 bp/trade, Sharpe -0.24

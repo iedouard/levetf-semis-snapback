@@ -1,0 +1,120 @@
+T1 flow by year
+       trade per 1% move, year end ($M)  median daily |trade| ($M)  median |intensity| %  95th pct |intensity| %
+year                                                                                                           
+2012                              10.0                        9.0                   1.0                     2.7
+2013                               7.0                        6.0                   0.6                     2.5
+2014                              15.0                        6.0                   0.4                     1.4
+2015                              12.0                       11.0                   0.6                     2.0
+2016                              13.0                        9.0                   0.6                     2.4
+2017                              46.0                       15.0                   0.6                     2.5
+2018                              36.0                       52.0                   1.3                     4.2
+2019                              75.0                       59.0                   1.7                     5.7
+2020                             135.0                      144.0                   2.7                     8.7
+2021                             374.0                      302.0                   4.3                    13.7
+2022                             360.0                      656.0                   8.1                    21.0
+2023                             621.0                      538.0                   6.7                    21.2
+2024                             674.0                      967.0                   6.3                    21.1
+2025                             949.0                      921.0                   5.1                    19.2
+2026                            1157.0                     2641.0                   7.7                    25.5
+                                                                                                   check                    value
+0                                                              SOXL: shares x NAV / total assets, median                      1.0
+1                                                                    SOXL: total assets field first date               2012-01-31
+2                                                    SOXL: median |tracking error| vs matched index (bp)                      2.0
+3                                                              SOXS: shares x NAV / total assets, median                      1.0
+4                                                                    SOXS: total assets field first date               2012-01-31
+5                                                    SOXS: median |tracking error| vs matched index (bp)                      2.0
+6                                                               USD: shares x NAV / total assets, median                      1.0
+7                                                                     USD: total assets field first date               2012-01-03
+8                                                     USD: median |tracking error| vs matched index (bp)                      1.2
+9                                                               SSG: shares x NAV / total assets, median                      1.0
+10                                                                    SSG: total assets field first date               2012-01-03
+11                                                    SSG: median |tracking error| vs matched index (bp)                      1.7
+12                                 median |tracking error| by fund and year after matching: min-max (bp)                  0.4-5.8
+13                                                                 SOXL median |TE| vs SOX, 2021-08 (bp)                      1.4
+14                                                            SOXL median |TE| vs ICESEMIT, 2021-08 (bp)                     11.8
+15                                                                 SOXL median |TE| vs SOX, 2021-09 (bp)                     17.8
+16                                                            SOXL median |TE| vs ICESEMIT, 2021-09 (bp)                      0.8
+17                                                        ICESEMIT missing closes in the Bloomberg sheet                       51
+18                                              ICESEMIT: fund trading days after launch without a close                        2
+19                                                           SOX reported volume, 2012 median (M shares)                     48.0
+20                                                               SOX reported turnover, 2012 median ($M)                    987.0
+21                                                                   NYSE early-close sessions 2016-2026                       21
+22  SOXX: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+23  SOXL: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+24  SOXS: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+25   SPY: Alpaca regular sessions / NYSE sessions / duplicate regular-session bars / non-positive prices      2740 / 2740 / 0 / 0
+26                                                                                  intraday sample days                     2718
+27                                                                      intraday sample first / last day  2016-01-05 / 2026-11-24
+28                                             Alpaca 16:00 close vs Bloomberg close, median |diff| (bp)                      0.8
+29                                                          Alpaca vs Bloomberg daily return correlation                    0.998
+30                                           Alpaca vs Bloomberg 5-min return correlation (2026 overlap)                    0.986
+31                                                                      5-min overlap: number of returns                     9856
+
+T2 reversal
+     period     n  share reversed %    t  95% CI low %  95% CI high %
+0  2016-19   996              13.0 -0.9         -15.0           41.0
+1  2020-21   502              56.0 -2.8          16.0           96.0
+2  2022-26  1219              44.0 -3.1          17.0           72.0
+3  2016-26  2717              45.0 -4.1          23.0           66.0
+
+T3
+                                                        Sharpe  bp/trade  maxDD %  trades
+strategy                                                                                
+Always long overnight (benchmark)                        0.63      6.55    -52.1    2218
+LightGBM, every day                                      0.63      6.55    -56.9    2218
+LightGBM, most confident 30% of days                     0.80     16.32    -24.1     784
+LightGBM without flow features, most confident 30%       0.87     19.12    -25.5     684
+Simple OLS on the day's move and the 15:30-15:50 move    0.77      7.97    -75.4    2218
+OLS, all features                                        0.08      0.79    -93.3    2218
+
+T4
+                                      IC  gross bp/trade  Sharpe 0 bp  Sharpe 0.5 bp  maxDD 0.5 bp (pp)  Sharpe 1 bp  Sharpe 2 bp
+model                                                                                                                           
+LightGBM, with flow features      0.050             5.1         0.72           0.38              -53.0         0.04        -0.64
+LightGBM, without flow features   0.035             5.4         0.77           0.43              -34.0         0.09        -0.59
+OLS, all features                 0.058             4.9         0.70           0.36              -40.0         0.02        -0.66
+OLS, without flow features        0.048             5.3         0.75           0.41              -52.0         0.07        -0.60
+Rule: fade the semis-vs-SPY move  0.054             4.1         0.58           0.24              -45.0        -0.10        -0.78
+
+T5
+               split tercile    n  IC with flow  IC without flow  gross bp/trade
+0               VIX  bottom  740         0.013            0.017             3.7
+1               VIX  middle  739         0.000           -0.013             2.3
+2               VIX     top  739         0.094            0.063             9.2
+3  |flow intensity|  bottom  740         0.042            0.026             7.0
+4  |flow intensity|  middle  739         0.005           -0.002             0.2
+5  |flow intensity|     top  739         0.094            0.068             8.0
+
+key numbers
+      section                                                                             item                       value
+0        2.3                                                        SOXX hedge beta (2016-17)                        1.39
+1        3.1                                      SOXL share of rebalancing trade 2022-26 (%)                        81.0
+2        3.1                                      SOXS share of rebalancing trade 2022-26 (%)                        16.0
+3        3.1                                                              largest selling day                  2026-11-05
+4        3.1                                                    largest day: index return (%)                       -12.9
+5        3.1                                               largest day: estimated trade ($bn)                       -23.2
+6        3.1                            largest day: trade / 20d median reported turnover (%)                        72.0
+7        3.1                                               30 Oct 2026: estimated trade ($bn)                       -16.3
+8   Abstract                                            trade per 1% move, 2012 year end ($M)                        10.0
+9   Abstract                                                 trade per 1% move, last day ($M)                      1157.0
+10       3.2  late return on r_to1530 + intensity, all variables winsorized 1/99: intensity t                        -3.6
+11       3.3                                                          LightGBM long share (%)                        92.0
+12       3.3                                                        simple OLS long share (%)                        88.0
+13       3.3                                    LightGBM short trades: mean gross return (bp)                       -0.05
+14       3.3                                 simple OLS short trades: mean return, gross (bp)                         5.7
+15       3.3                                 Sharpe difference simple OLS - always long, 1 bp                        0.14
+16       3.3                                                    bootstrap p (difference <= 0)                        0.32
+17       3.3                                         15:30-close follow-the-flow Sharpe, 1 bp                       -0.72
+18       3.3                                            15:30-close Gao momentum Sharpe, 1 bp                       -1.04
+19       3.3                                  15:30-close fade |intensity|>5%: gross bp/trade                         2.9
+20       3.3                                     15:30-close fade |intensity|>5%: Sharpe 0 bp                        0.53
+21       3.3                                     15:30-close fade |intensity|>5%: Sharpe 1 bp                        0.16
+22       3.4                                   years with positive IC gain from flow features      2020, 2021, 2022, 2026
+23       3.4                                                  years with negative LightGBM IC                  2019, 2023
+24       3.4                                              across-year placebos beaten (of 40)                          40
+25       3.4                                                      across-year placebo mean IC                       0.037
+26       3.4                                              within-year placebos beaten (of 40)                          30
+27       3.4                                                      within-year placebo mean IC                       0.046
+28       3.4                                       IC difference with - without flow features                       0.015
+29       3.4                                               bootstrap 90% CI and clock-test IC  see results/robustness.txt
+30       3.4                                      SHAP rank 1 / rank 2 (market-neutral model)  lev_share / intensity_1530

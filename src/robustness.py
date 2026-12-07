@@ -19,7 +19,7 @@ df = mw.df
 pre = df.loc[:"2017", ["y_rev", "spy_y_rev"]].dropna()
 BETA = np.polyfit(pre.spy_y_rev, pre.y_rev, 1)[0]
 df["y_rev_x"] = df.y_rev - BETA * df.spy_y_rev
-P = pd.read_csv("results/preds_snap_x.csv", index_col=0, parse_dates=True)
+P = pd.read_csv("data/derived/preds_snap_x.csv", index_col=0, parse_dates=True)
 ic = lambda a, b: spearmanr(a, b, nan_policy="omit")[0]
 
 # ---- 1. IC by year and bootstrap of the difference
